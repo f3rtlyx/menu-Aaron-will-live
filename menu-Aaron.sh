@@ -1,5 +1,6 @@
 #!/bin/bash
-grn='\033[0;32m' #Add Color of Assembly 033[0;32m
+grn='\033[0;32m'
+bl='\033{;0;34m'
 printf "${grn}\n"
 sleep 0.4;
 clear;
@@ -27,13 +28,14 @@ echo "[10] Turn on/off by time-out (WiFi)" #soupnazi
 echo "[11] hex-dump " # cat /dev/random | hexdump
 echo "[12] Nmap-ping " #nmap -p ..
 echo "[13] See information to apt "
-echo "[14] in development "
-echo "[15] in development "
-echo "[16] in development "
-echo "[17] in development "
-echo "[18] in development "
-echo "[19] in development "
-echo "[20] in development "
+echo "[14] termux-chroot "
+echo "[15] reload-stories "
+echo "[16] dns-Utils "
+echo "[17] ipconfig"
+echo "[18] ip neigh"
+echo "[19] termux-scaninfo"
+echo "[20] Memory"
+echo "[21] iwconfig "
 echo "[i] Info && contact "  #@ced_Oyd
 echo "[X] Exit the Tool " #exit
 echo "[U] Update the Tool " #git clone...
@@ -45,13 +47,34 @@ function_Miami() {
  if [ "$uPd" == "1" ]; then
    apt update && pkg update -y
 echo "[*] update successfull "
+  elif [ "$uPd" == "15" ]; then
+sleep 0.4;
+ clear && termux-reload-settings
+  elif [ "$uPd" == "17" ]; then
+sleep 0.4;
+  clear && ifconfig
+  elif [ "$uPd" == "18" ]; then
+sleep 0.4;
+  clear && ip neigh
+  elif [ "$uPd" == "20" ]; then
+sleep 0.4;
+  clear && df -h $PREFIX
+  elif [ "$uPd" == "21" ]; then
+sleep 0.4;
+  clear && iwconfig
+  elif [ "$uPd" == "19" ]; then
+sleep 0.4;
+  clear && termux-wifi-scaninfo
+  elif [ "$uPd" == "16" ]; then
+sleep 0.4;
+ clear && pkg install dnsutils
   elif [ "$uPd" == "13" ]; then
 sleep 0.4;
  clear && apt list --upgradable
   elif [ "$uPd" == "12" ]; then
 sleep 0.4;
  clear;
-echo "Nmap-ping && Nmaping | created by "
+echo "Nmap-ping && Nmaping | created by F3rTlyX"
  echo " "
  echo "####################################################################### "
   echo " "
@@ -65,7 +88,7 @@ echo "Nmap-ping && Nmaping | created by "
    echo " "
          read -p "Select your option: " nmp
   function_nmap() {
-    if [ "$nmp" = "1" ]; then
+    if [ "$nmp" == "1" ]; then
    clear
 #
 echo "------------------------------------------------------------------------ "
@@ -76,19 +99,19 @@ echo "------------------------------------------------------------------------ "
   echo " "
  read -p "Select port for listen: " prt
  nmap -p "$prt"
-     elif [ "$nmp" = "2" ]; then
+     elif [ "$nmp" == "2" ]; then
     clear
 ##
 echo " "
-      elif [ "$nmp" = "3" ]; then
+      elif [ "$nmp" == "3" ]; then
      clear
 ###
 echo " "
-       elif [ "$nmp" = "4" ]; then
+       elif [ "$nmp" == "4" ]; then
       clear
 ####
 echo " "
-        elif [ "$nmp" = "X" ]; then
+        elif [ "$nmp" == "X" ]; then
  clear && ./menu-Aaron.sh
  else
 clear && echo "[!] Invalid option "
@@ -118,6 +141,10 @@ echo "[!] Press Enter for * commands "
 read -p "search pkg: " srch
  pkg search "$srch"
 #############################################################################
+ elif [ "$uPd" == "14" ]; then
+sleep 0.4;
+termux-chroot
+clear;
  elif [ "$uPd" == "11" ]; then
 sleep 0.4;
 clear;
@@ -135,10 +162,10 @@ read -p "Select file to safe a output hexdump: " hex
  echo "[I] file be saved to /home/data/  "
 #cat /dev/random | hexdump -d
  function_hex() {
- if [ "$fld" = "S" ]; then
+ if [ "$fld" == "S" ]; then
  mkdir Aaron_logs && cd $_ "$hex"
   cat /dev/random | hexdump -d >> "$hex"
- else [ "$fld" = "X" ];
+ else [ "$fld" == "X" ];
 sleep 0.4;
 clear;
 ./menu-Aaron.sh;
@@ -218,7 +245,7 @@ sleep 0.4;
   echo ""
   echo "[0-20] Commands "
   echo "[i] info {#_#}"
-  echo "[X] clear"
+  echo "[X] Exit"
   echo "[U] git clone https://github/f3rtlyx/menu-Aaron"
  echo ""
  echo ""
@@ -254,3 +281,4 @@ else
 function_Miami
 echo "© Copyright 2003"
 echo "Created By f3rtlyx | bye.."
+#EOF 285 lines of code. hehe(:
